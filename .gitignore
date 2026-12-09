@@ -1,0 +1,17 @@
+# Local machine backups & user-specific shortcuts (never push to GitHub)
+backups/
+*.lnk
+*.bak
+*.log
+
+# Chromium auto-generated theme cache
+**/Cached Theme.pak
+
+# Raw source zip archives (already unpacked into assets/original & assets/hd_pack)
+*.zip
+
+# Temporary test directories & OS junk
+.tmp-*/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   暖阳糖果 · 豆包日漫主题（Doubao Sunny Candy Theme）Main Stylesheet
+   Target: Doubao Desktop 2.39.16 (chrome://doubao-chat/* & doubao.com)
+   Design Baseline: assets/original/reference/original_concept.png
+   ========================================================================== */
+
+/* Base typography & creamy canvas (Light Mode Only) */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) body {
+  background-color: var(--anime-bg) !important;
+  color: var(--anime-text) !important;
+  font-family: var(--anime-font);
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat-route-layout"] {
+  background-color: var(--anime-bg) !important;
+  color: var(--anime-text) !important;
+}
+
+/* Custom warm blush scrollbars */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) ::-webkit-scrollbar-thumb {
+  background: rgba(215, 75, 86, 0.24);
+  border-radius: 999px;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(215, 75, 86, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   1. Left Sidebar (Soft Blush #FBE9E9 + Scarf Red Accents)
+   -------------------------------------------------------------------------- */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_route_layout_leftside_nav"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_sidebar"] {
+  background: linear-gradient(180deg, #FBE9E9 0%, #FCEFEE 56%, #F9E4E6 100%) !important;
+  border-right: 1px solid var(--anime-border) !important;
+  color: var(--anime-text) !important;
+}
+
+/* Sidebar top brand chip ("豆包") with Anime Squircle Avatar */
+:root[data-anime-theme="on"] [data-testid="workspace-switch-chip"] {
+  gap: 8px !important;
+  padding-left: 6px !important;
+  padding-right: 10px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  color: var(--anime-text) !important;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+:root[data-anime-theme="on"] [data-testid="workspace-switch-chip"]::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 8px;
+  background-image: var(--anime-avatar-url);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 2px 6px rgba(215, 75, 86, 0.22);
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="workspace-switch-chip"]:hover {
+  background-color: rgba(215, 75, 86, 0.11) !important;
+}
+
+/* Sidebar primary create CTA ("新工作任务") styled as Scarf Red pill like concept's "+ 新建对话" */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"] {
+  margin-bottom: 6px;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"] > div,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"] > button,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"] > a {
+  background: linear-gradient(135deg, #E05762 0%, #D74B56 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--anime-radius) !important;
+  min-height: 36px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-shadow: 0 4px 12px rgba(215, 75, 86, 0.28) !important;
+  border: 1px solid rgba(172, 48, 62, 0.12) !important;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"] * {
+  color: #FFFFFF !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"] svg {
+  color: #FFFFFF !important;
+  fill: currentColor;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"]:hover > div,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"]:hover > button,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"]:hover > a {
+  background: linear-gradient(135deg, #D04752 0%, #C43E49 100%) !important;
+  box-shadow: 0 6px 16px rgba(215, 75, 86, 0.34) !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"]:active > div,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_office_task_button"]:active > button {
+  background: #AC303E !important;
+}
+
+/* Sidebar secondary items ("新对话", "AI 创作", "更多", conversation items) */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_conversation_button"] > *,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="sidebar-skills"] > div > *,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-list-v2-item"] {
+  border-radius: 10px !important;
+  color: var(--anime-text) !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="create_conversation_button"] > *:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="sidebar-skills"] > div > *:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-list-v2-item"]:hover {
+  background-color: var(--anime-sidebar-hover) !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-list-v2-item"][aria-selected="true"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-list-v2-item"][data-active="true"] {
+  background-color: var(--anime-sidebar-active) !important;
+  color: #8F2430 !important;
+  font-weight: 600 !important;
+}
+
+/* Sidebar login CTA harmonized to Scarf Red */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="to_login_button"] {
+  background: linear-gradient(135deg, #DD5560 0%, #D74B56 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: var(--anime-radius) !important;
+  box-shadow: 0 4px 12px rgba(215, 75, 86, 0.26) !important;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="to_login_button"]:hover {
+  background: #C43E49 !important;
+}
+
+/* Sidebar navigation back/forward buttons */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="sidebar-navigation-back"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="sidebar-navigation-forward"] {
+  border-radius: 8px !important;
+  color: var(--anime-text-secondary) !important;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="sidebar-navigation-back"]:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="sidebar-navigation-forward"]:hover {
+  background-color: var(--anime-sidebar-hover) !important;
+  color: var(--anime-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Window Top Bar & Welcome / Home Page
+   -------------------------------------------------------------------------- */
+/* Unified in-app top header bar on Chat / Workbench / Project pages (blush-cream glass) */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) main:not(:has([data-testid="flow_chat_guidance_page"])) [class*="h-header-height"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) header[class*="tabBar"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="fullscreen-tab-bar-slot"] {
+  background: linear-gradient(90deg, rgba(251, 233, 233, 0.94) 0%, rgba(255, 245, 243, 0.96) 52%, rgba(255, 245, 243, 0.96) 100%) !important;
+  border-bottom: 1px solid var(--anime-border) !important;
+  backdrop-filter: blur(10px);
+  color: var(--anime-text) !important;
+}
+
+/* Remove opaque 56px top header bar when on guidance/home page so hero art reaches y=0 */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) main:has([data-testid="flow_chat_guidance_page"]) [class*="h-header-height"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] {
+  position: relative !important;
+  background-color: var(--anime-bg) !important;
+  isolation: isolate;
+}
+
+/* Hero artwork layer — strictly pointer-events: none so zero UI clicks are blocked */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(340px, 60vh, 590px);
+  background-image: var(--anime-hero-bg);
+  background-position: var(--anime-hero-pos);
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.97;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.99) 56%,
+    rgba(0, 0, 0, 0.72) 75%,
+    rgba(0, 0, 0, 0.2) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.99) 56%,
+    rgba(0, 0, 0, 0.72) 75%,
+    rgba(0, 0, 0, 0.2) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: opacity 280ms ease;
+}
+
+/* Soft warm sunlight-to-cream atmospheric wash for guaranteed title contrast */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(360px, 64vh, 620px);
+  background:
+    radial-gradient(ellipse 68% 40% at 50% 68%, rgba(255, 245, 243, 0.62) 0%, rgba(255, 245, 243, 0) 74%),
+    linear-gradient(to bottom, rgba(255, 245, 243, 0.02) 0%, rgba(255, 245, 243, 0.1) 50%, rgba(255, 245, 243, 0.85) 82%, #FFF5F3 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Remove Doubao's opaque white reveal mask pseudo-element next to the home greeting text */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [class*="min-h-[var(--greeting-height)]"]::before,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [class*="min-h-[var(--greeting-height)]"]::after,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [data-anime-greeting="true"]::before,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [data-anime-greeting="true"]::after {
+  background: transparent !important;
+  background-image: none !important;
+  display: none !important;
+}
+
+/* Hide redundant official 3D Work avatar on the hero banner (never revert to 3D style!) */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] img[src*="doubaowork_logo"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] img[src*="doubao_avatar"] {
+  display: none !important;
+}
+
+/* Give Doubao's smiling face clear visual stage above the greeting title */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [data-anime-greeting="true"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] h1,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [class*="greeting"] {
+  color: var(--anime-text) !important;
+  text-shadow:
+    0 2px 16px rgba(255, 245, 243, 0.98),
+    0 0 8px rgba(255, 245, 243, 0.96),
+    0 1px 2px rgba(255, 255, 255, 0.92);
+}
+
+@media (min-height: 700px) {
+  :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [data-anime-hero-group="true"] {
+    margin-top: clamp(24px, 5vh, 64px) !important;
+  }
+}
+
+/* Optional funny decorative subtitle injected cleanly beneath main greeting */
+.anime-home-subtitle {
+  margin-top: 6px;
+  margin-bottom: 10px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 249, 0.86);
+  border: 1px solid rgba(232, 216, 219, 0.9);
+  color: var(--anime-text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 10px rgba(145, 58, 68, 0.07);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.anime-home-subtitle::before {
+  content: "";
+  width: 16px;
+  height: 14px;
+  background-image: var(--anime-candy-url);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+:root[data-anime-captions="off"] .anime-home-subtitle,
+:root[data-anime-theme="off"] .anime-home-subtitle {
+  display: none !important;
+}
+
+/* Mode Switcher ("对话" | "工作") — Scarf Red Active Pill matching original_concept.png */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-mode-switch"] {
+  background: rgba(255, 250, 249, 0.92) !important;
+  border: 1.5px solid var(--anime-border) !important;
+  box-shadow: 0 6px 20px rgba(168, 66, 78, 0.12) !important;
+  backdrop-filter: blur(10px);
+  padding: 4px !important;
+}
+
+/* Sliding thumb or active tab inside conversation-mode-switch */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-mode-switch"] [data-anime-mode-thumb="true"] {
+  background: linear-gradient(135deg, #DF535E 0%, #D74B56 100%) !important;
+  box-shadow: 0 4px 12px rgba(215, 75, 86, 0.34) !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-mode-switch"] [data-anime-mode-active="true"] {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-mode-switch"] [data-anime-mode-active="true"] * {
+  color: #FFFFFF !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-mode-switch"] [data-anime-mode-active="false"] {
+  color: var(--anime-text-secondary) !important;
+}
+
+/* Top header icon buttons over hero background: frosted pill for universal contrast */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="siderbar_close_btn"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation_header_more_button"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_header_voice_icon_button"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_header_setting_button"] {
+  background-color: rgba(255, 248, 246, 0.78) !important;
+  border: 1px solid rgba(232, 216, 219, 0.82) !important;
+  border-radius: 10px !important;
+  color: var(--anime-text) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(145, 58, 68, 0.08);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="siderbar_close_btn"]:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation_header_more_button"]:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_header_voice_icon_button"]:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_header_setting_button"]:hover {
+  background-color: #FDE5E8 !important;
+  border-color: var(--anime-accent) !important;
+  color: var(--anime-primary) !important;
+}
+
+/* Recommendation Prompt Chips ("为你推荐") */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="office-sug-preview-direct"] button,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="office-sug-preview-category_a"] button,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="office-sug-preview-category_b"] button,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="onboarding_sug_item"] {
+  background: rgba(255, 251, 249, 0.94) !important;
+  border: 1px solid var(--anime-border) !important;
+  border-radius: 14px !important;
+  color: var(--anime-text) !important;
+  box-shadow: 0 2px 8px rgba(145, 58, 68, 0.05) !important;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="office-sug-preview-direct"] button:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="office-sug-preview-category_a"] button:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="office-sug-preview-category_b"] button:hover,
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="onboarding_sug_item"]:hover {
+  background: #FDEBED !important;
+  border-color: var(--anime-accent) !important;
+  color: #8F2430 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(215, 75, 86, 0.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Input Area (Rounded Creamy Card, Soft Pink Focus Ring, Scarf Red Send)
+   -------------------------------------------------------------------------- */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"] {
+  background: rgba(255, 252, 251, 0.96) !important;
+  border: 1.5px solid var(--anime-border) !important;
+  border-radius: var(--anime-radius-input) !important;
+  box-shadow: 0 8px 26px rgba(145, 58, 68, 0.1) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"]::after {
+  border-color: transparent !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"]:focus-within {
+  border-color: var(--anime-accent) !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 138, 138, 0.25),
+    0 10px 28px rgba(145, 58, 68, 0.14) !important;
+}
+
+/* Input toolbar skill & mode pills */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"] button.dbd-button {
+  border-radius: 10px !important;
+  color: var(--anime-text-secondary) !important;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"] button.dbd-button:hover {
+  background-color: #FDE5E8 !important;
+  color: var(--anime-primary) !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"] button.dbd-button[aria-pressed="true"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"] button.dbd-button[data-active="true"] {
+  background-color: var(--anime-lilac) !important;
+  color: var(--anime-lilac-deep) !important;
+  border-color: rgba(110, 90, 184, 0.28) !important;
+}
+
+/* Send Button — Scarf Red */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input_send_button"]:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(135deg, #E25864 0%, #D74B56 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(215, 75, 86, 0.34) !important;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input_send_button"]:not(:disabled):not([aria-disabled="true"]):hover {
+  background: #C43E49 !important;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input_send_button"]:not(:disabled):not([aria-disabled="true"]):active {
+  background: #AC303E !important;
+}
+
+/* Stop Generating Button — Deep Crimson Contrast */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input_local_break_button"] {
+  background: #AC303E !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Active Chat Stream (Low-Distraction Warm Creamy Canvas, Crisp Markdown)
+   -------------------------------------------------------------------------- */
+/* Active conversation: warm paper, scarf-red messages, and the Doubao mascot. */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="message-list"] {
+  background:
+    radial-gradient(ellipse at 96% 0%, #FCE1DF 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 100%, #F0E8FC 0%, transparent 48%),
+    #FFF5F0 !important;
+  scrollbar-color: #DFA3A9 transparent;
+}
+
+/* A single illustration along the reading column's outer margin on wide windows. */
+@media (min-width: 1240px) {
+  :root[data-anime-theme="on"][data-anime-mascot="on"]:not([data-anime-chat-wallpaper]):not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="message-list"] {
+    background:
+      linear-gradient(135deg, transparent 45%, rgba(255, 245, 240, 0.37)),
+      var(--anime-chat-mascot-url, none) right 18px bottom 16px / 132px no-repeat,
+      radial-gradient(ellipse at 96% 0%, #FCE1DF 0%, transparent 48%),
+      radial-gradient(ellipse at 0% 100%, #F0E8FC 0%, transparent 48%),
+      #FFF5F0 !important;
+  }
+}
+
+/* A solid reading surface remains above the image. User uploads receive a denser wash. */
+:root[data-anime-theme="on"][data-anime-chat-wallpaper]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] {
+  --anime-chat-veil: rgba(255, 247, 242, 0.22);
+  --anime-chat-center-veil: rgba(255, 251, 247, 0.62);
+  background:
+    linear-gradient(90deg, var(--anime-chat-veil), var(--anime-chat-center-veil) 24% 67%, var(--anime-chat-veil)),
+    var(--anime-chat-wallpaper) right center / cover no-repeat,
+    #FFF5F0 !important;
+}
+
+:root[data-anime-theme="on"][data-anime-chat-wallpaper="custom"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] {
+  --anime-chat-veil: rgba(255, 247, 242, 0.72);
+  --anime-chat-center-veil: rgba(255, 251, 247, 0.86);
+}
+
+/* The text can be the surface itself or sit inside the native bubble shell. */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] [data-testid="send_message"] :is(
+    [data-testid="message_content"] > div:not([data-testid="message_text_content"]):has([data-testid="message_text_content"]),
+    [data-testid="message_text_content"]:not([data-testid="message_content"] > div:not([data-testid="message_text_content"]) *)
+  ) {
+  background: linear-gradient(140deg, #FFDEE2, #F7BDC6) !important;
+  color: #48242B !important;
+  border: 1px solid #D9919D !important;
+  border-radius: 18px 18px 5px 18px !important;
+  box-shadow: 0 3px 9px #A6445921 !important;
+  overflow-wrap: anywhere;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] [data-testid="send_message"]
+  [data-testid="message_content"] > div:not([data-testid="message_text_content"]) [data-testid="message_text_content"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] [data-testid="receive_message"] {
+  color: var(--anime-text) !important;
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 12px 15px !important;
+  border: 1px solid #ECD3CE !important;
+  border-inline-start: 3px solid #CE626C !important;
+  border-radius: 5px 18px 18px 18px !important;
+  background: #FFFCF8 !important;
+  box-shadow: 0 3px 13px #83334610 !important;
+}
+
+:root[data-anime-theme="on"][data-anime-mascot="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] [data-testid="receive_message"] {
+  padding-block-start: 48px !important;
+}
+
+:root[data-anime-theme="on"][data-anime-mascot="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  [data-testid="message-list"] [data-testid="receive_message"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 12px;
+  inline-size: 57px;
+  block-size: 32px;
+  pointer-events: none;
+  background:
+    var(--anime-avatar-url) left 3px center / 29px 29px no-repeat,
+    var(--anime-candy-url) right 4px center / 19px 19px no-repeat,
+    #F8DEDA;
+  border: 1px solid #EBC5C4;
+  border-radius: 10px 14px 14px 10px;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  :is(#view-chat, [data-testid="chat-route-layout"]:not(:has([data-testid="flow_chat_guidance_page"]))):has([data-testid="message-list"])
+  [data-testid="chat_input"] {
+  background: #FFFCFA !important;
+  border-color: #D9A4AB !important;
+  box-shadow: 0 7px 23px #87324429 !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  :is(#view-chat, [data-testid="chat-route-layout"]:not(:has([data-testid="flow_chat_guidance_page"]))):has([data-testid="message-list"])
+  [data-testid="chat_input"]:focus-within {
+  border-color: #C44656 !important;
+  box-shadow: 0 0 0 3px #D74B562b, 0 8px 25px #87324429 !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
+  :is(#view-chat, [data-testid="chat-route-layout"]:not(:has([data-testid="flow_chat_guidance_page"]))):has([data-testid="message-list"])
+  [data-testid="chat_input_send_button"]:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(135deg, #BF3A4B, #A5263A) !important;
+}
+
+
+/* Markdown readability */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="receive_message"] a {
+  color: #C43E49 !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="receive_message"] pre {
+  background-color: #FFFBF9 !important;
+  border: 1px solid var(--anime-border) !important;
+  border-radius: 12px !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="receive_message"] :not(pre) > code {
+  background-color: rgba(215, 75, 86, 0.09) !important;
+  color: #9E2A36 !important;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="receive_message"] table {
+  border-color: var(--anime-border) !important;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="receive_message"] th {
+  background-color: #FBE9E9 !important;
+  color: var(--anime-text) !important;
+}
+
+/* Thinking card block */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="message_thinking"] {
+  background-color: rgba(232, 227, 255, 0.36) !important;
+  border: 1px solid rgba(110, 90, 184, 0.22) !important;
+  border-radius: 12px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Workbench, Projects, Settings & Popovers
+   -------------------------------------------------------------------------- */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="WORKBENCH"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="right-panel-workbench-layer"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="project-list-page-grid"],
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="settings_modal"] {
+  background-color: var(--anime-bg) !important;
+  color: var(--anime-text) !important;
+}
+
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="project-list-page-card"] {
+  background-color: var(--anime-bg-card) !important;
+  border: 1px solid var(--anime-border) !important;
+  border-radius: var(--anime-radius) !important;
+  box-shadow: var(--anime-shadow-sm) !important;
+}
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="project-list-page-card"]:hover {
+  border-color: var(--anime-accent) !important;
+  box-shadow: var(--anime-shadow-md) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Empty State Mascot Injection (Non-blocking Decorative Layer)
+   -------------------------------------------------------------------------- */
+.anime-empty-mascot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.anime-empty-mascot img {
+  width: 96px;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(145, 58, 68, 0.14));
+}
+
+.anime-empty-mascot span {
+  font-size: 13px;
+  color: var(--anime-text-secondary);
+  background: rgba(255, 250, 249, 0.9);
+  border: 1px solid var(--anime-border);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+:root[data-anime-theme="off"] .anime-empty-mascot,
+:root[data-anime-mascot="off"] .anime-empty-mascot {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Anime Theme Quick Control Chip & Settings Drawer (Always Accessible,
+      Positioned Cleanly in Top-Right Open Header Gap, Zero Overlap!)
+   -------------------------------------------------------------------------- */
+#doubao-anime-dock {
+  position: fixed;
+  top: 11px;
+  right: 124px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  pointer-events: none;
+}
+
+/* Trigger button (always clickable so user can re-enable or disable theme in 1 click) */
+#doubao-anime-trigger {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  border: 1px solid #E8D8DB;
+  background: rgba(255, 249, 247, 0.92);
+  color: #3A2B2B;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(145, 58, 68, 0.12);
+  backdrop-filter: blur(10px);
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#doubao-anime-trigger:hover {
+  background: #FDE5E8;
+  border-color: #FF8A8A;
+  color: #B93542;
+  box-shadow: 0 5px 16px rgba(215, 75, 86, 0.2);
+}
+
+#doubao-anime-trigger img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+:root[data-anime-theme="off"] #doubao-anime-trigger {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.14);
+  color: #555;
+  opacity: 0.78;
+}
+:root[data-anime-theme="off"] #doubao-anime-trigger:hover {
+  opacity: 1;
+}
+
+/* Live State Companion Toast (only shown on real thinking/working/success/error states) */
+#doubao-anime-state-bubble {
+  position: fixed;
+  top: 48px;
+  right: 18px;
+  z-index: 2147482999;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 16px;
+  background: rgba(255, 250, 249, 0.96);
+  border: 1.5px solid #F2C4CA;
+  box-shadow: 0 10px 26px rgba(145, 58, 68, 0.16);
+  backdrop-filter: blur(10px);
+  color: #3A2B2B;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  max-width: 270px;
+}
+
+#doubao-anime-state-bubble.is-visible {
+  display: flex;
+  animation: animePopIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* When settings drawer is open, shift live state/preview bubble cleanly to its left */
+body:has(#doubao-anime-panel.is-open) #doubao-anime-state-bubble {
+  right: 348px;
+  z-index: 2147483002;
+}
+
+#doubao-anime-state-bubble img {
+  width: 48px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(145, 58, 68, 0.14));
+}
+
+#doubao-anime-state-bubble .anime-state-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#doubao-anime-state-bubble .anime-state-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #D74B56;
+  letter-spacing: 0.03em;
+}
+
+#doubao-anime-state-bubble .anime-state-caption {
+  font-size: 12.5px;
+  color: #3A2B2B;
+  line-height: 1.35;
+}
+
+#doubao-anime-state-bubble[data-state="error"] {
+  border-color: #D74B56;
+  background: #FFF2F3;
+}
+
+:root[data-anime-theme="off"] #doubao-anime-state-bubble,
+:root[data-anime-mascot="off"] #doubao-anime-state-bubble {
+  display: none !important;
+}
+
+/* Settings Drawer Popover */
+#doubao-anime-panel {
+  position: fixed;
+  top: 48px;
+  right: 20px;
+  z-index: 2147483001;
+  width: 316px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #FFFBF9;
+  border: 1.5px solid #E8D8DB;
+  box-shadow: 0 18px 44px rgba(120, 42, 52, 0.22);
+  color: #3A2B2B;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  padding: 14px 16px 16px;
+  display: none;
+}
+
+#doubao-anime-panel.is-open {
+  display: block;
+  animation: animePopIn 180ms ease-out;
+}
+
+.anime-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #F0DFE2;
+}
+
+.anime-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3A2B2B;
+}
+
+.anime-panel-title img {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.anime-panel-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #685052;
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.anime-panel-close:hover {
+  background: #F9C8CC;
+  color: #AC303E;
+}
+
+.anime-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #3A2B2B;
+}
+
+.anime-toggle-row small {
+  display: block;
+  font-size: 11px;
+  color: #8D6E71;
+  margin-top: 2px;
+}
+
+.anime-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.anime-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.anime-switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #E4D2D5;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.anime-switch-slider::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+  transition: transform 160ms ease;
+}
+.anime-switch input:checked + .anime-switch-slider {
+  background: #D74B56;
+}
+.anime-switch input:checked + .anime-switch-slider::before {
+  transform: translateX(18px);
+}
+
+.anime-section-label {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #685052;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.anime-wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.anime-wp-card {
+  position: relative;
+  border: 1.5px solid #E8D8DB;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFF5F3;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.anime-wp-card:hover {
+  border-color: #FF8A8A;
+  transform: translateY(-1px);
+}
+
+.anime-wp-card.is-selected {
+  border-color: #D74B56;
+  box-shadow: 0 0 0 2px rgba(215, 75, 86, 0.22);
+}
+
+.anime-wp-thumb {
+  width: 100%;
+  height: 54px;
+  background-size: cover;
+  background-position: center;
+  display: block;
+}
+
+.anime-wp-name {
+  display: block;
+  padding: 5px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #3A2B2B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.anime-chat-wallpaper-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 9px;
+}
+
+.anime-chat-wallpaper-controls button[aria-pressed="true"] {
+  border-color: #D74B56;
+  background: #FDE5E7;
+  color: #8F2430;
+}
+
+.anime-chat-wallpaper-controls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.anime-chat-wallpaper-status {
+  display: block;
+  margin-block-start: 5px;
+  color: #765759;
+  font-size: 11px;
+}
+
+.anime-chat-wallpaper-status:empty { display: none; }
+
+.anime-panel-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #F0DFE2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.anime-btn-reset {
+  border: 1px solid #E8D8DB;
+  background: #FFF5F3;
+  color: #685052;
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.anime-btn-reset:hover {
+  background: #F9C8CC;
+  color: #8F2430;
+}
+
+.anime-version-note {
+  font-size: 11px;
+  color: #8D6E71;
+}
+
+/* Custom Funny Captions Collapsible Editor */
+.anime-captions-details {
+  margin: 4px 0 8px;
+  border: 1px solid #F0DFE2;
+  border-radius: 12px;
+  background: #FFF6F4;
+  overflow: hidden;
+}
+
+.anime-captions-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #685052;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.anime-captions-summary::-webkit-details-marker {
+  display: none;
+}
+
+.anime-captions-summary:hover {
+  background: #FDEBED;
+  color: #B93542;
+}
+
+.anime-captions-body {
+  padding: 6px 10px 10px;
+  border-top: 1px solid #F0DFE2;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.anime-caption-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.anime-caption-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #685052;
+}
+
+.anime-caption-preview-btn {
+  border: 1px solid #E8D8DB;
+  background: #FFFBF9;
+  color: #B93542;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.anime-caption-preview-btn:hover {
+  background: #F9C8CC;
+  border-color: #FF8A8A;
+}
+
+.anime-caption-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #E8D8DB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #3A2B2B;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 5px 8px;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.anime-caption-input:focus {
+  border-color: #FF8A8A;
+  box-shadow: 0 0 0 2px rgba(255, 138, 138, 0.24);
+}
+
+.anime-captions-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.anime-btn-mini {
+  border: 1px solid #E8D8DB;
+  background: #FFFBF9;
+  color: #685052;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.anime-btn-mini:hover {
+  background: #F9C8CC;
+  color: #8F2430;
+}
+
+.anime-window-status {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: #8D6E71;
+  line-height: 1.4;
+}
+
+.anime-window-status.is-linked {
+  color: #B93542;
+}
+
+/* Animations — gentle, non-distracting, and disabled when reduced-motion is preferred */
+@keyframes animePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes animeFloatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+:root[data-anime-motion="on"] #doubao-anime-state-bubble.is-visible img {
+  animation: animeFloatGentle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root[data-anime-motion="off"] *,
+:root[data-anime-motion="off"] *::before,
+:root[data-anime-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Narrow window responsiveness (keep dock clear of header icons) */
+@media (max-width: 720px) {
+  #doubao-anime-dock {
+    top: auto;
+    bottom: 14px;
+    right: 14px;
+  }
+  #doubao-anime-panel {
+    top: auto;
+    bottom: 52px;
+    right: 14px;
+  }
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暖阳糖果 · 豆包日漫主题（本地开发预览）</title>
+  <link rel="icon" href="../assets/processed/icons/app_64.png" />
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <link rel="stylesheet" href="../theme/doubao-anime.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FFF5F3;
+      color: #3A2B2B;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    /* Preview-only top banner to clearly distinguish preview from real Doubao Desktop */
+    .preview-ribbon {
+      height: 36px;
+      padding: 0 14px;
+      background: #3A2B2B;
+      color: #FFF5F3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 12px;
+    }
+    .preview-ribbon strong { color: #FF9EA6; }
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preview-btn {
+      border: 1px solid rgba(255, 245, 243, 0.25);
+      background: rgba(255, 245, 243, 0.08);
+      color: #FFF5F3;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .preview-btn:hover, .preview-btn.active {
+      background: #D74B56;
+      border-color: #D74B56;
+    }
+
+    /* Offset fixed dock below the 36px preview banner */
+    #doubao-anime-dock { top: 47px !important; }
+    #doubao-anime-panel { top: 84px !important; }
+    #doubao-anime-state-bubble { top: 84px !important; }
+
+    /* Simulated Doubao 2.39.16 Shell using identical data-testid structure */
+    [data-testid="chat-route-layout"] {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 36px);
+      overflow: hidden;
+    }
+
+    [data-testid="chat_route_layout_leftside_nav"] {
+      width: 268px;
+      flex: 0 0 268px;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      background: #f7f7f7;
+      border-right: 1px solid #ececec;
+    }
+
+    .sb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    [data-testid="workspace-switch-chip"] {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sb-nav-arrows { display: flex; gap: 4px; }
+    .sb-nav-arrows button {
+      width: 26px; height: 26px; border: none; background: transparent; cursor: pointer;
+      display: grid; place-items: center; color: #666;
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .sb-item .kbd { font-size: 11px; opacity: 0.72; }
+    .sb-section-title {
+      margin: 14px 10px 6px;
+      font-size: 11.5px;
+      color: #8D6E71;
+      font-weight: 600;
+    }
+    .sb-history { flex: 1; overflow-y: auto; }
+    .sb-footer {
+      padding-top: 10px;
+      border-top: 1px solid rgba(232, 216, 219, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sb-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sb-user img { width: 28px; height: 28px; border-radius: 9px; }
+
+    /* Right main column */
+    .main-pane {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .main-header button {
+      pointer-events: auto;
+      width: 30px;
+      height: 30px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+    }
+    .main-header-right { display: flex; gap: 6px; }
+
+    /* Home view */
+    [data-testid="flow_chat_guidance_page"] {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 64px 28px 20px;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .hero-spacer { flex: 1; min-height: 150px; }
+    .home-title {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+    }
+    [data-testid="conversation-mode-switch"] {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 308px;
+      height: 48px;
+      border-radius: 999px;
+      background: #f0f0f0;
+      margin: 10px 0 22px;
+      padding: 4px;
+    }
+    .mode-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: #fff;
+      transition: transform 200ms ease;
+    }
+    .mode-thumb.is-work { transform: translateX(100%); }
+    .mode-tab {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      height: 100%;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+    }
+
+    [data-testid="office-sug-preview-direct"] {
+      width: 100%;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .sug-label {
+      font-size: 12.5px;
+      color: #8D6E71;
+      margin-bottom: 8px;
+    }
+    .sug-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sug-list button {
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #e5e5e5;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    /* Input box */
+    [data-testid="chat_input"] {
+      width: 100%;
+      max-width: 820px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 18px;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .input-textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      color: inherit;
+      min-height: 26px;
+    }
+    .input-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .input-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dbd-button {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    [data-testid="chat_input_send_button"] {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #0057ff;
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Chat stream view */
+    .view-panel { display: none; width: 100%; height: 100%; }
+    .view-panel.is-active { display: flex; flex-direction: column; }
+
+    [data-testid="message-list"] {
+      flex: 1;
+      overflow-y: auto;
+      padding: 64px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .msg-col { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 16px; }
+    [data-testid="send_message"] { align-self: flex-end; max-width: 76%; }
+    [data-testid="send_message"] [data-testid="message_text_content"] {
+      padding: 11px 16px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    [data-testid="receive_message"] {
+      align-self: flex-start;
+      width: 100%;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    [data-testid="receive_message"] pre {
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.5px;
+    }
+    [data-testid="receive_message"] table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    [data-testid="receive_message"] th, [data-testid="receive_message"] td {
+      border: 1px solid #E8D8DB;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .chat-bottom-wrap {
+      padding: 10px 28px 18px;
+      display: flex;
+      justify-content: center;
+      background: var(--anime-bg-chat, #fff);
+    }
+
+    /* Empty state view */
+    [data-testid="EmptyPage"] {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px;
+      background: var(--anime-bg, #fff);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">
+    <div><strong>[开发预览 Preview]</strong> 复用与真实客户端完全相同的 theme/tokens.css · doubao-anime.css · theme-engine.js（实际桌面端请运行 scripts/launch-doubao-theme.ps1）</div>
+    <div class="preview-controls">
+      <button class="preview-btn active" data-view="home">首页</button>
+      <button class="preview-btn" data-view="chat">对话正文</button>
+      <button class="preview-btn" data-view="empty">空状态</button>
+      <span style="opacity:.4">|</span>
+      <button class="preview-btn" data-state="thinking">模拟思考</button>
+      <button class="preview-btn" data-state="working">模拟生成</button>
+      <button class="preview-btn" data-state="success">模拟完成</button>
+      <button class="preview-btn" data-state="error">模拟报错</button>
+      <button class="preview-btn" data-state="idle">待机</button>
+    </div>
+  </div>
+
+  <div data-testid="chat-route-layout">
+    <nav data-testid="chat_route_layout_leftside_nav">
+      <div class="sb-top">
+        <button data-testid="workspace-switch-chip" type="button">豆包</button>
+        <div class="sb-nav-arrows">
+          <button data-testid="sidebar-navigation-back" type="button" title="后退">←</button>
+          <button data-testid="sidebar-navigation-forward" type="button" title="前进">→</button>
+        </div>
+      </div>
+
+      <div data-testid="create_office_task_button">
+        <div class="sb-item"><span>＋ 新工作任务</span><span class="kbd">Ctrl N</span></div>
+      </div>
+      <div data-testid="create_conversation_button">
+        <div class="sb-item"><span>💬 新对话</span><span class="kbd">Ctrl Shift K</span></div>
+      </div>
+      <div data-testid="sidebar-skills">
+        <div><div class="sb-item"><span>✦ AI 创作</span></div></div>
+        <div><div class="sb-item"><span>⋯ 更多</span></div></div>
+      </div>
+
+      <div class="sb-section-title">最近对话</div>
+      <div class="sb-history" data-testid="chat_list_wrapper">
+        <div class="sb-item" data-testid="conversation-list-v2-item" data-active="true"><span>来点离谱的脑洞</span></div>
+        <div class="sb-item" data-testid="conversation-list-v2-item"><span>帮我写代码（别炸了）</span></div>
+        <div class="sb-item" data-testid="conversation-list-v2-item"><span>今天吃什么？</span></div>
+        <div class="sb-item" data-testid="conversation-list-v2-item"><span>陪我发癫一下</span></div>
+      </div>
+
+      <div class="sb-footer">
+        <div class="sb-user">
+          <img src="../assets/processed/icons/app_64.png" alt="头像" />
+          <span>爱发糖的豆包</span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-pane">
+      <div class="main-header">
+        <button data-testid="siderbar_close_btn" type="button" title="侧边栏">◧</button>
+        <div class="main-header-right">
+          <button data-testid="conversation_header_more_button" type="button" title="更多">⋯</button>
+          <button data-testid="chat_header_voice_icon_button" type="button" title="语音">📞</button>
+        </div>
+      </div>
+
+      <!-- View 1: Home / Guidance -->
+      <section class="view-panel is-active" id="view-home">
+        <div data-testid="flow_chat_guidance_page">
+          <div class="hero-spacer"></div>
+          <h1 class="home-title" id="preview-home-title">有什么我能帮你的吗？</h1>
+
+          <div data-testid="conversation-mode-switch">
+            <div class="mode-thumb" id="mode-thumb"></div>
+            <button class="mode-tab" type="button" data-mode="chat" aria-selected="true">对话</button>
+            <button class="mode-tab" type="button" data-mode="work" aria-selected="false">工作</button>
+          </div>
+
+          <section data-testid="office-sug-preview-direct">
+            <div class="sug-label">为你推荐</div>
+            <div class="sug-list">
+              <button type="button">给我讲个离谱的故事</button>
+              <button type="button">帮我写一段超生动的文案</button>
+              <button type="button">整点抽象又好笑的脑洞</button>
+              <button type="button">做一个今日毒舌吐槽</button>
+            </div>
+          </section>
+
+          <div data-testid="chat_input">
+            <textarea class="input-textarea" rows="1" placeholder="发消息或创建任务..."></textarea>
+            <div class="input-bar">
+              <div class="input-tools">
+                <button class="dbd-button" data-testid="upload_file_button" type="button">＋</button>
+                <button class="dbd-button" data-active="true" type="button">深度思考</button>
+                <button class="dbd-button" type="button">联网搜索</button>
+                <button class="dbd-button" type="button">PPT 生成</button>
+                <button class="dbd-button" type="button">图片生成</button>
+                <button class="dbd-button" type="button">帮我写作</button>
+              </div>
+              <button data-testid="chat_input_send_button" type="button" title="发送">↑</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Chat Stream (Low-Distraction Reading) -->
+      <section class="view-panel" id="view-chat">
+        <div data-testid="message-list">
+          <div class="msg-col">
+            <div data-testid="send_message">
+              <div data-testid="message_content">
+                <div><div data-testid="message_text_content">帮我检查一下今天的主题对比度、代码块样式和表格清晰度！</div></div>
+              </div>
+            </div>
+            <div data-testid="receive_message">
+              <div data-testid="message_thinking" style="padding:10px 12px;margin-bottom:10px;font-size:12.5px;">
+                思考过程：正文保持低干扰奶油底色 <code>#FFF8F6</code>，避免大幅插画干扰阅读，正文使用深棕 <code>#3A2B2B</code>（对比度 12.5:1）。
+              </div>
+              <p>已经全部验证完毕！聊天正文采用低干扰奶油渐变底色，Markdown 标题、行内代码、代码块与表格都保持高可读性：</p>
+              <pre><code>:root[data-anime-theme="on"] {
+  --anime-primary: #D74B56; /* 围巾红 */
+  --anime-bg: #FFF5F3;      /* 奶油粉白 */
+  --anime-text: #3A2B2B;    /* 暖棕正文 */
+}</code></pre>
+              <table>
+                <thead>
+                  <tr><th>页面区域</th><th>底色</th><th>对比度</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>首页主视觉</td><td><code>#FFF5F3</code> + 渐隐插画</td><td>12.5:1</td><td>已适配</td></tr>
+                  <tr><td>左侧边栏</td><td><code>#FBE9E9</code></td><td>11.4:1</td><td>已适配</td></tr>
+                  <tr><td>主要按钮</td><td><code>#D74B56</code> / 白字</td><td>4.52:1</td><td>WCAG AA</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="chat-bottom-wrap">
+          <div data-testid="chat_input">
+            <textarea class="input-textarea" rows="1" placeholder="继续对话..."></textarea>
+            <div class="input-bar">
+              <div class="input-tools">
+                <button class="dbd-button" type="button">＋</button>
+                <button class="dbd-button" type="button">深度思考</button>
+                <button class="dbd-button" type="button">联网搜索</button>
+              </div>
+              <button data-testid="chat_input_send_button" type="button" title="发送">↑</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Empty State -->
+      <section class="view-panel" id="view-empty">
+        <div data-testid="EmptyPage">
+          <p style="margin:6px 0 0;font-size:14px;color:#8D6E71;">这里还没有任务，快去新建一个吧！</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.__DOUBAO_ANIME_ASSET_RESOLVER__ = (rel) => "../assets/processed/" + rel;
+  </script>
+  <script src="../theme/theme-engine.js"></script>
+  <script>
+    document.querySelectorAll(".preview-btn[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preview-btn[data-view]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("is-active"));
+        document.getElementById("view-" + btn.dataset.view).classList.add("is-active");
+      });
+    });
+
+    document.querySelectorAll(".preview-btn[data-state]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.DoubaoAnimeTheme?.setPreviewState(btn.dataset.state);
+      });
+    });
+
+    const thumb = document.getElementById("mode-thumb");
+    const homeTitle = document.getElementById("preview-home-title");
+    document.querySelectorAll(".mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const isWork = tab.dataset.mode === "work";
+        thumb.classList.toggle("is-work", isWork);
+        document.querySelectorAll(".mode-tab").forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        homeTitle.textContent = isWork ? "豆包工作，让 AI 帮你干活" : "有什么我能帮你的吗？";
+      });
+    });
+  </script>
+</body>
+</html>

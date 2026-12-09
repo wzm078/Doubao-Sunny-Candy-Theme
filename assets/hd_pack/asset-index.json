@@ -1,0 +1,270 @@
+[
+  {
+    "id": "BG-01",
+    "name": "暖阳大笑",
+    "file": "backgrounds/welcome.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      2560,
+      1440
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "BG-02",
+    "name": "趴猫摸鱼",
+    "file": "backgrounds/sleep_wide.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "BG-03",
+    "name": "蓝天大笑",
+    "file": "backgrounds/sky_wide.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "BG-04",
+    "name": "夏夜烟花",
+    "file": "backgrounds/sparkler.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "BG-05",
+    "name": "樱花微风",
+    "file": "backgrounds/sakura.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "BG-06",
+    "name": "深夜伏案",
+    "file": "backgrounds/night_desk.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "BG-07",
+    "name": "晚霞背影",
+    "file": "backgrounds/sunset.png",
+    "native_size": [
+      1672,
+      941
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "processing": "居中校正为 16:9，Lanczos 插值放大"
+  },
+  {
+    "id": "ST-01",
+    "name": "歪头思考",
+    "file": "states/thinking.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "ST-02",
+    "name": "专心敲键盘",
+    "file": "states/working.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "ST-03",
+    "name": "举手欢呼",
+    "file": "states/success.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "ST-04",
+    "name": "圆眼惊叫",
+    "file": "states/error.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "ST-05",
+    "name": "伏臂小睡",
+    "file": "states/sleep.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "ST-06",
+    "name": "抱糖豆包",
+    "file": "states/sticker_04.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "IC-01",
+    "name": "应用图标",
+    "file": "icons/app_1024.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      1024,
+      1024
+    ],
+    "processing": "从更大原图 Lanczos 缩小，保留 Alpha"
+  },
+  {
+    "id": "DC-01",
+    "name": "条纹糖果",
+    "file": "decorations/candy.png",
+    "native_size": [
+      1466,
+      1073
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "processing": "保留 Alpha，清理极低透明度像素，缩小并居中留出安全边距"
+  },
+  {
+    "id": "AN-01",
+    "name": "思考循环",
+    "file": "states/anim_thinking.webp、states/anim_thinking.gif、states/anim_thinking/01.png–08.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "files": [
+      "states/anim_thinking.webp",
+      "states/anim_thinking.gif",
+      "states/anim_thinking/01.png",
+      "states/anim_thinking/02.png",
+      "states/anim_thinking/03.png",
+      "states/anim_thinking/04.png",
+      "states/anim_thinking/05.png",
+      "states/anim_thinking/06.png",
+      "states/anim_thinking/07.png",
+      "states/anim_thinking/08.png"
+    ],
+    "frames": 8,
+    "loop": "infinite",
+    "frame_duration_ms": 110,
+    "processing": "ST-01 缩至 256×256，逐帧控制眨眼和红问号轻摆，8 帧，110 ms/帧"
+  },
+  {
+    "id": "AN-02",
+    "name": "工作循环",
+    "file": "states/anim_working.webp、states/anim_working.gif、states/anim_working/01.png–08.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "files": [
+      "states/anim_working.webp",
+      "states/anim_working.gif",
+      "states/anim_working/01.png",
+      "states/anim_working/02.png",
+      "states/anim_working/03.png",
+      "states/anim_working/04.png",
+      "states/anim_working/05.png",
+      "states/anim_working/06.png",
+      "states/anim_working/07.png",
+      "states/anim_working/08.png"
+    ],
+    "frames": 8,
+    "loop": "infinite",
+    "frame_duration_ms": 90,
+    "processing": "ST-02 缩至 256×256，逐帧控制敲键手指和黄色动感线亮灭，8 帧，90 ms/帧"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "暖阳糖果 · 豆包日漫主题",
+  "short_name": "暖阳糖果主题",
+  "version": "1.2.1",
+  "description": "Doubao Sunny Candy Theme：将豆包桌面客户端适配为暖阳奶油粉白 + 围巾红的元气日漫主题（高清壁纸、真实 8 帧动画、窗口顶栏联动与自定义俏皮文案，纯外观适配，可一键恢复原版）。",
+  "icons": {
+    "16": "assets/icons/app_16.png",
+    "32": "assets/icons/app_32.png",
+    "48": "assets/icons/app_48.png",
+    "128": "assets/icons/app_128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "management"
+  ],
+  "host_permissions": [
+    "chrome://doubao-chat/*",
+    "chrome://doubaowork-chat/*",
+    "chrome://doubao-office/*",
+    "chrome://doubao-home/*",
+    "chrome://doubao-launcher/*",
+    "chrome://doubaowork-launcher/*",
+    "chrome://doubao-settings/*",
+    "chrome://doubao-side-panel/*",
+    "chrome://doubao-agent-task/*",
+    "chrome://dola-chat/*",
+    "https://www.doubao.com/*",
+    "https://doubao.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "暖阳糖果 · 豆包日漫主题设置",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/app_16.png",
+      "32": "assets/icons/app_32.png",
+      "48": "assets/icons/app_48.png",
+      "128": "assets/icons/app_128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "chrome://doubao-chat/*",
+        "chrome://doubaowork-chat/*",
+        "chrome://doubao-office/*",
+        "chrome://doubao-home/*",
+        "chrome://doubao-launcher/*",
+        "chrome://doubaowork-launcher/*",
+        "chrome://doubao-settings/*",
+        "chrome://doubao-side-panel/*",
+        "chrome://doubao-agent-task/*",
+        "chrome://dola-chat/*",
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ],
+      "css": [
+        "theme/tokens.css",
+        "theme/doubao-anime.css"
+      ],
+      "js": [
+        "theme/theme-engine.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/backgrounds/*",
+        "assets/decorations/*",
+        "assets/icons/*",
+        "assets/states/*",
+        "assets/ui/*"
+      ],
+      "matches": [
+        "chrome://doubao-chat/*",
+        "chrome://doubaowork-chat/*",
+        "chrome://doubao-office/*",
+        "chrome://doubao-home/*",
+        "chrome://doubao-launcher/*",
+        "chrome://doubaowork-launcher/*",
+        "chrome://doubao-settings/*",
+        "chrome://doubao-side-panel/*",
+        "chrome://doubao-agent-task/*",
+        "chrome://dola-chat/*",
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ]
+    }
+  ]
+}

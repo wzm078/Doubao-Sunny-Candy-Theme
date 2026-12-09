@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "暖阳糖果 · 豆包窗口顶栏主题",
+  "version": "1.2.1",
+  "description": "Doubao Sunny Candy Window Theme：将豆包桌面客户端外层窗口顶栏与标签栏配色统一为暖阳奶油粉白与柔粉底色，并与主主题扩展联动开关。",
+  "theme": {
+    "colors": {
+      "frame": [251, 233, 233],
+      "frame_inactive": [253, 241, 241],
+      "frame_incognito": [244, 224, 227],
+      "toolbar": [255, 245, 243],
+      "toolbar_text": [58, 43, 43],
+      "tab_text": [58, 43, 43],
+      "tab_background_text": [104, 80, 82],
+      "tab_background_text_inactive": [141, 110, 113],
+      "bookmark_text": [58, 43, 43],
+      "ntp_background": [255, 245, 243],
+      "ntp_text": [58, 43, 43],
+      "ntp_link": [215, 75, 86],
+      "omnibox_background": [255, 251, 249],
+      "omnibox_text": [58, 43, 43],
+      "button_background": [249, 200, 204],
+      "toolbar_button_icon": [172, 48, 62]
+    },
+    "tints": {
+      "buttons": [0.98, 0.52, 0.44],
+      "frame": [-1, -1, -1]
+    }
+  }
+}

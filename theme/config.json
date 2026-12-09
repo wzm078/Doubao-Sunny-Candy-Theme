@@ -1,0 +1,107 @@
+{
+  "id": "doubao-sunny-candy",
+  "name": "暖阳糖果 · 豆包日漫主题",
+  "version": "1.1.0",
+  "targetClient": {
+    "product": "Doubao Desktop (Windows)",
+    "verifiedVersion": "2.39.16",
+    "chromiumVersion": "147.0.7727.149",
+    "origins": [
+      "chrome://doubao-chat/*",
+      "chrome://doubaowork-chat/*",
+      "chrome://doubao-office/*",
+      "chrome://doubao-home/*",
+      "chrome://doubao-launcher/*",
+      "https://www.doubao.com/*"
+    ]
+  },
+  "defaults": {
+    "enabled": true,
+    "wallpaper": "welcome",
+    "funnyCaptions": true,
+    "statusMascot": true,
+    "animations": true
+  },
+  "wallpapers": [
+    {
+      "id": "welcome",
+      "label": "暖阳大笑（主视觉）",
+      "file": "backgrounds/welcome.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "2560x1440",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 10%"
+    },
+    {
+      "id": "sleep_wide",
+      "label": "趴猫摸鱼",
+      "file": "backgrounds/sleep_wide.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 16%"
+    },
+    {
+      "id": "sky_wide",
+      "label": "蓝天大笑",
+      "file": "backgrounds/sky_wide.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 14%"
+    },
+    {
+      "id": "sparkler",
+      "label": "夏夜烟花",
+      "file": "backgrounds/sparkler.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 16%"
+    },
+    {
+      "id": "sakura",
+      "label": "樱花微风",
+      "file": "backgrounds/sakura.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 16%"
+    },
+    {
+      "id": "night_desk",
+      "label": "深夜伏案",
+      "file": "backgrounds/night_desk.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 18%"
+    },
+    {
+      "id": "sunset",
+      "label": "晚霞背影",
+      "file": "backgrounds/sunset.png",
+      "sourceSize": "1672x941",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "hd-redrawn-upscaled",
+      "objectPosition": "center 18%"
+    },
+    {
+      "id": "plain",
+      "label": "纯净奶油（低干扰）",
+      "file": "backgrounds/chat_plain.png",
+      "sourceSize": "1920x1080",
+      "deliveredSize": "1920x1080",
+      "qualityStatus": "native-hd",
+      "objectPosition": "center center"
+    }
+  ],
+  "captions": {
+    "homeSubtitle": "今天的豆包也在努力假装很靠谱。",
+    "emptyState": "没有活干，先摸会儿鱼。",
+    "thinking": "正在努力动用脑细胞……",
+    "working": "键盘敲出火星子啦……",
+    "success": "居然真的搞定了！",
+    "error": "坏了，脑袋短路了。"
+  }
+}

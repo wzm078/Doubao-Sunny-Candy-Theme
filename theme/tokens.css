@@ -1,0 +1,172 @@
+/* ==========================================================================
+   暖阳糖果 · 豆包日漫主题（Doubao Sunny Candy Theme）Design Tokens
+   Verified against Doubao Desktop 2.39.16 (Chromium 147.0.7727.149)
+   Strictly scoped to light theme when [data-anime-theme="on"] is active.
+   Native dark mode ([data-theme="dark"] / [data-dbd-color-mode="dark"]) is preserved.
+   ========================================================================== */
+
+:root[data-anime-theme="on"] {
+  /* Core Anime Palette (derived from reference/original_concept.png & ui/theme.css) */
+  --anime-primary: #D74B56;
+  --anime-primary-rgb: 215, 75, 86;
+  --anime-primary-hover: #C43E49;
+  --anime-primary-pressed: #AC303E;
+  --anime-accent: #FF8A8A;
+  --anime-accent-soft: #FFD6D9;
+  --anime-lilac: #E8E3FF;
+  --anime-lilac-deep: #6E5AB8;
+  --anime-bg: #FFF5F3;
+  --anime-bg-chat: #FFF8F6;
+  --anime-bg-card: #FFFBF9;
+  --anime-bg-elevated: #FFFFFF;
+  --anime-sidebar: #FBE9E9;
+  --anime-sidebar-hover: #F6D8DB;
+  --anime-sidebar-active: #F9C8CC;
+  --anime-text: #3A2B2B;
+  --anime-text-rgb: 58, 43, 43;
+  --anime-text-secondary: #685052;
+  --anime-text-tertiary: #8D6E71;
+  --anime-border: #E8D8DB;
+  --anime-border-strong: #DFC3C8;
+  --anime-hover: #F9C8CC;
+  --anime-shadow-sm: 0 2px 8px rgba(145, 58, 68, 0.08);
+  --anime-shadow-md: 0 8px 24px rgba(145, 58, 68, 0.12);
+  --anime-shadow-lg: 0 14px 36px rgba(130, 44, 54, 0.16);
+  --anime-radius: 12px;
+  --anime-radius-input: 20px;
+  --anime-font: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Dynamic wallpaper CSS variables populated by theme-engine.js */
+  --anime-hero-bg: none;
+  --anime-hero-pos: center 16%;
+  --anime-chat-bg: none;
+  --anime-avatar-url: none;
+  --anime-candy-url: none;
+  --anime-sparkle-url: none;
+}
+
+/* --------------------------------------------------------------------------
+   Light Mode Mapping -> Doubao Desktop Real Token Families
+   1) --dbx-*   (Doubao Desktop Shell / Layout / Input / Surfaces)
+   2) --s-color-* (Samantha UI Component Library)
+   3) --dbd-theme-* (Doubao Built-in Appearance Layer)
+   -------------------------------------------------------------------------- */
+:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) {
+  /* === 1. --dbx-* Desktop Shell Tokens === */
+  --dbx-bg-body-web: #FFF5F3;
+  --dbx-bg-body-white: #FFF5F3;
+  --dbx-bg-body-overlay-web: #FFF8F6;
+  --dbx-bg-body-overlay-white: #FFFBF9;
+  --dbx-bg-base-web: #FBE9E9;
+  --dbx-bg-base-2: #F7E1E3;
+  --dbx-bg-base-5: #FFFBF9;
+  --dbx-bg-browser-win: #FBE9E9;
+  --dbx-bg-float: #FFFBF9;
+  --dbx-bg-float-launcher: rgba(255, 248, 246, 0.92);
+  --dbx-bg-body-launcher: rgba(255, 245, 243, 0.94);
+  --dbx-bg-mask: rgba(58, 43, 43, 0.28);
+
+  --dbx-brand-default: #D74B56;
+  --dbx-fill-highlight: #D74B56;
+  --dbx-fill-highlight-hover: #C43E49;
+  --dbx-fill-highlight-disable: rgba(215, 75, 86, 0.32);
+  --dbx-fill-highlight-trans-10: rgba(215, 75, 86, 0.09);
+  --dbx-fill-highlight-trans-10-blank: rgba(215, 75, 86, 0.08);
+  --dbx-fill-primary-50: #D74B56;
+  --dbx-fill-primary-60: #AC303E;
+  --dbx-fill-primary-transparent-1: rgba(215, 75, 86, 0.09);
+
+  --dbx-fill-trans-10: rgba(215, 75, 86, 0.045);
+  --dbx-fill-trans-10-hover: rgba(215, 75, 86, 0.09);
+  --dbx-fill-trans-20: rgba(215, 75, 86, 0.08);
+  --dbx-fill-trans-20-hover: rgba(215, 75, 86, 0.14);
+  --dbx-fill-trans-30: rgba(215, 75, 86, 0.13);
+  --dbx-fill-trans-30-hover: rgba(215, 75, 86, 0.19);
+
+  --dbx-line-7: rgba(172, 92, 102, 0.14);
+  --dbx-line-10: #E8D8DB;
+  --dbx-line-15: #DFC3C8;
+  --dbx-line-20-hover: #D74B56;
+  --dbx-line-divider-5: rgba(172, 92, 102, 0.1);
+  --dbx-line-divider-10: #E8D8DB;
+  --dbx-line-highlight: rgba(215, 75, 86, 0.35);
+
+  --dbx-text-primary: #3A2B2B;
+  --dbx-text-markdown: #3A2B2B;
+  --dbx-text-secondary: #685052;
+  --dbx-text-tertiary: #8D6E71;
+  --dbx-text-disable: rgba(58, 43, 43, 0.3);
+  --dbx-text-highlight: #D74B56;
+  --dbx-text-highlight-hover: #AC303E;
+  --dbx-text-highlight-secondary: rgba(215, 75, 86, 0.72);
+  --dbx-code-text: #3A2B2B;
+
+  /* === 2. --s-color-* Samantha Design System Tokens === */
+  --s-color-brand-primary-default: #D74B56;
+  --s-color-brand-primary-default-raw: 215, 75, 86;
+  --s-color-brand-primary-hover: #C43E49;
+  --s-color-brand-primary-hover-raw: 196, 62, 73;
+  --s-color-brand-primary-pressed: #AC303E;
+  --s-color-brand-primary-pressed-raw: 172, 48, 62;
+  --s-color-brand-primary-disable: rgba(215, 75, 86, 0.35);
+  --s-color-brand-primary-transparent-1: rgba(215, 75, 86, 0.08);
+  --s-color-brand-primary-transparent-2: rgba(215, 75, 86, 0.13);
+  --s-color-brand-primary-transparent-3: rgba(215, 75, 86, 0.2);
+
+  --s-color-text-primary: #3A2B2B;
+  --s-color-text-primary-raw: 58, 43, 43;
+  --s-color-text-secondary: #5D4547;
+  --s-color-text-tertiary: #846669;
+  --s-color-text-quaternary: rgba(58, 43, 43, 0.42);
+  --s-color-text-disable: rgba(58, 43, 43, 0.25);
+
+  --s-color-bg-primary: #FFF5F3;
+  --s-color-bg-primary-raw: 255, 245, 243;
+  --s-color-bg-secondary: #FBE9E9;
+  --s-color-bg-secondary-raw: 251, 233, 233;
+  --s-color-bg-tertiary: #F6DDE0;
+  --s-color-bg-tertiary-raw: 246, 221, 224;
+  --s-color-bg-quaternary: #F1CFD3;
+  --s-color-bg-quaternary-raw: 241, 207, 211;
+  --s-color-bg-base: #FBE9E9;
+  --s-color-bg-base-raw: 251, 233, 233;
+  --s-color-bg-body: #FFF5F3;
+  --s-color-bg-body-raw: 255, 245, 243;
+  --s-color-bg-content-base: #FFF8F6;
+  --s-color-bg-content-base-raw: 255, 248, 246;
+  --s-color-bg-float: #FFFBF9;
+  --s-color-bg-float-raw: 255, 251, 249;
+  --s-color-bg-trans: rgba(215, 75, 86, 0.055);
+  --s-color-bg-trans-primary: rgba(215, 75, 86, 0.09);
+
+  /* === 3. --dbd-theme-* Doubao Built-in Appearance Overrides === */
+  --dbd-theme-root: #D74B56;
+  --dbd-theme-action-bg: #D74B56;
+  --dbd-theme-action-bg-hover: #C43E49;
+  --dbd-theme-action-bg-active: #AC303E;
+  --dbd-theme-action-text: #FFFFFF;
+  --dbd-theme-bubble-top: #E0636D;
+  --dbd-theme-bubble-bottom: #D74B56;
+  --dbd-theme-bubble-pc-bg: #FDE5E7;
+  --dbd-theme-bubble-pc-text: #3A2B2B;
+  --dbd-theme-highlight-weak-bg-1: rgba(215, 75, 86, 0.07);
+  --dbd-theme-highlight-weak-bg-2: rgba(215, 75, 86, 0.13);
+  --dbd-theme-highlight-weak-bg-3: rgba(215, 75, 86, 0.2);
+  --dbd-theme-highlight-weak-border: rgba(215, 75, 86, 0.42);
+  --dbd-theme-text-default: #C43E49;
+  --dbd-theme-text-link: #C43E49;
+  --dbd-theme-text-strong: #AC303E;
+  --dbd-theme-text-stronger: #8F2430;
+}
+
+/* Dark mode compatibility: preserve Doubao native dark mode with gentle scarf-red accent */
+:root[data-anime-theme="on"][data-theme="dark"],
+:root[data-anime-theme="on"][data-dbd-color-mode="dark"] {
+  --s-color-brand-primary-default: #E86A74;
+  --s-color-brand-primary-default-raw: 232, 106, 116;
+  --s-color-brand-primary-hover: #F27D86;
+  --s-color-brand-primary-pressed: #D74B56;
+  --dbx-brand-default: #E86A74;
+  --dbx-fill-highlight: #E86A74;
+  --dbx-text-highlight: #FF9EA6;
+}
