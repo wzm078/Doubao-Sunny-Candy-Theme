@@ -265,7 +265,7 @@
 }
 
 @media (min-height: 700px) {
-  :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [data-anime-hero-group="true"] {
+  :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="flow_chat_guidance_page"] [data-anime-hero-group="true"]:not([data-guidance-position]) {
     margin-top: clamp(24px, 5vh, 64px) !important;
   }
 }
@@ -291,6 +291,22 @@
   gap: 6px;
 }
 
+/* Keep subtitle strictly out-of-flow when Doubao's guidance layout controller (OH2)
+   manages [data-guidance-position="welcome"], so welcomeRef preserves its exact
+   native height (0px added) and never causes "为你推荐" chips to be hidden. */
+[data-testid="flow_chat_guidance_page"] [data-guidance-position="welcome"] > .anime-home-subtitle {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(92%, 520px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 2;
+}
+
 .anime-home-subtitle::before {
   content: "";
   width: 16px;
@@ -310,10 +326,8 @@
 /* Mode Switcher ("对话" | "工作") — Scarf Red Active Pill matching original_concept.png */
 :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="conversation-mode-switch"] {
   background: rgba(255, 250, 249, 0.92) !important;
-  border: 1.5px solid var(--anime-border) !important;
-  box-shadow: 0 6px 20px rgba(168, 66, 78, 0.12) !important;
+  box-shadow: 0 0 0 1.5px var(--anime-border), 0 6px 20px rgba(168, 66, 78, 0.12) !important;
   backdrop-filter: blur(10px);
-  padding: 4px !important;
 }
 
 /* Sliding thumb or active tab inside conversation-mode-switch */
@@ -384,13 +398,18 @@
 
 /* --------------------------------------------------------------------------
    3. Input Area (Rounded Creamy Card, Soft Pink Focus Ring, Scarf Red Send)
+   Use inset box-shadow instead of layout border so [data-testid="chat_input"]
+   keeps its exact native 100px height inside [data-guidance-input-boundary]
+   (otherwise OH2 detects inputTop < areaBottom and hides "为你推荐").
    -------------------------------------------------------------------------- */
 :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"] {
   background: rgba(255, 252, 251, 0.96) !important;
-  border: 1.5px solid var(--anime-border) !important;
+  border-width: 0 !important;
   border-radius: var(--anime-radius-input) !important;
-  box-shadow: 0 8px 26px rgba(145, 58, 68, 0.1) !important;
-  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+  box-shadow:
+    inset 0 0 0 1.5px var(--anime-border),
+    0 8px 26px rgba(145, 58, 68, 0.1) !important;
+  transition: box-shadow 160ms ease !important;
 }
 
 :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"]::after {
@@ -398,8 +417,8 @@
 }
 
 :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"]) [data-testid="chat_input"]:focus-within {
-  border-color: var(--anime-accent) !important;
   box-shadow:
+    inset 0 0 0 1.5px var(--anime-accent),
     0 0 0 3px rgba(255, 138, 138, 0.25),
     0 10px 28px rgba(145, 58, 68, 0.14) !important;
 }
@@ -548,15 +567,18 @@
   :is(#view-chat, [data-testid="chat-route-layout"]:not(:has([data-testid="flow_chat_guidance_page"]))):has([data-testid="message-list"])
   [data-testid="chat_input"] {
   background: #FFFCFA !important;
-  border-color: #D9A4AB !important;
-  box-shadow: 0 7px 23px #87324429 !important;
+  box-shadow:
+    inset 0 0 0 1.5px #D9A4AB,
+    0 7px 23px #87324429 !important;
 }
 
 :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
   :is(#view-chat, [data-testid="chat-route-layout"]:not(:has([data-testid="flow_chat_guidance_page"]))):has([data-testid="message-list"])
   [data-testid="chat_input"]:focus-within {
-  border-color: #C44656 !important;
-  box-shadow: 0 0 0 3px #D74B562b, 0 8px 25px #87324429 !important;
+  box-shadow:
+    inset 0 0 0 1.5px #C44656,
+    0 0 0 3px #D74B562b,
+    0 8px 25px #87324429 !important;
 }
 
 :root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])
