@@ -58,7 +58,8 @@ powershell -ExecutionPolicy Bypass -File ".\scripts\create-workspace-shortcut.ps
      powershell -ExecutionPolicy Bypass -File ".\scripts\install-extension-mode.ps1" -ConfigureOnly
      ```
      验证输出包含 `ENABLED_LABS: ["extensions-on-chrome-urls"]` 与备份路径。
-  2. 然后让用户双击项目根目录生成的 **`打开豆包扩展页（加载暖阳糖果主题）.lnk`** 打开不会被回收的持久化豆包扩展页。
+  2. 然后让用户双击项目根目录自带的相对路径启动器 **`打开豆包扩展页（加载暖阳糖果主题）.cmd`**（移动文件夹也不会失效），打开不会被回收的持久化豆包扩展页。
+- **如果用户之前安装过，但移动/重命名了仓库文件夹导致主题退回原版**：让用户双击新目录里的 `打开豆包扩展页（加载暖阳糖果主题）.cmd`，在 `doubao://extensions` 页面移除失效的旧卡片后，再按 `Ctrl+V` 重新加载新路径的 `adapter\extension`（和 `adapter\window-theme`）并重启豆包。
 
 ---
 

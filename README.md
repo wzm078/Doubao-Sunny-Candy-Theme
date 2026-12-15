@@ -71,17 +71,22 @@
    cd Doubao-Sunny-Candy-Theme
    ```
 2. **运行引导配置脚本**（自动备份 `Local State` 到 `backups/`、开启 `extensions-on-chrome-urls`、复制扩展目录路径到剪贴板，并直接弹出豆包「扩展程序」页面）：
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File ".\scripts\install-extension-mode.ps1"
-   ```
+   - **最简单**：直接双击仓库根目录的 **`打开豆包扩展页（加载暖阳糖果主题）.cmd`**（采用相对路径 `%~dp0`，以后移动或重命名文件夹也不会失效）；
+   - 或在 PowerShell 中运行：
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File ".\scripts\install-extension-mode.ps1"
+     ```
 3. **在弹出的豆包「扩展程序」页中加载主题**：
    - 打开右上角 **「开发者模式」** 开关；
    - 点击左上角 **「加载已解压的扩展程序」** → 在路径栏按 **`Ctrl+V`** 回车选中 `adapter\extension`；
    - **（推荐 · 绑定外层窗口顶栏）** 再点一次「加载已解压的扩展程序」→ 选中 `adapter\window-theme`；
    - **完全退出豆包**（含右下角托盘图标），再正常打开桌面的原版 **豆包** 即可生效！
 
-> **💡 已经安装过旧版（v1.0 / v1.1）如何升级到 v1.2？**
+> **💡 已经安装过旧版（v1.0 / v1.1）如何升级？**
 > 拉取最新代码后，在豆包「扩展程序」页点击主题卡片上的刷新图标 `↻`（如首次加载外层顶栏主题，顺便加载一次 `adapter\window-theme`）并重启豆包即可。
+>
+> **📁 如果移动或重命名了项目文件夹后主题退回原版怎么办？**
+> Chromium 已解压扩展会按原路径读取 `adapter\extension`。移动文件夹后，直接双击新目录里的 **`打开豆包扩展页（加载暖阳糖果主题）.cmd`**，在扩展页移除失效的旧卡片，再按 `Ctrl+V` 重新加载新路径下的 `adapter\extension`（和 `adapter\window-theme`）并重启豆包即可恢复。
 
 ---
 

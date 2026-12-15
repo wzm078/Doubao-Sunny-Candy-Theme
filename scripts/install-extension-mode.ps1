@@ -44,6 +44,13 @@ if (-not (Test-Path (Join-Path $extDir "assets\backgrounds\welcome.png"))) {
   & (Join-Path $PSScriptRoot "build-adapter.ps1") -Root $root
 }
 
+# 1.5 If legacy .lnk shortcuts exist in workspace (e.g. after moving folder), refresh them to current path
+$legacyLnk = Join-Path $root "打开豆包扩展页（加载暖阳糖果主题）.lnk"
+$shortcutBuilder = Join-Path $PSScriptRoot "create-workspace-shortcut.ps1"
+if ((Test-Path $legacyLnk) -and (Test-Path $shortcutBuilder)) {
+  try { & $shortcutBuilder | Out-Null } catch {}
+}
+
 # 2. Close running Doubao before editing Local State so Chromium does not overwrite it on exit
 $running = @(Get-Process -Name "Doubao" -ErrorAction SilentlyContinue)
 if ($running.Count -gt 0) {
@@ -95,9 +102,11 @@ try {
 
 if (-not $ConfigureOnly) {
   Write-Host "正在直接打开豆包「扩展程序」管理页面..." -ForegroundColor Green
+  Write-Host "主主题扩展目录（已复制到剪贴板）：$extDir" -ForegroundColor Cyan
+  Write-Host "外层窗口顶栏主题目录（可选推荐）：$winThemeDir" -ForegroundColor Cyan
   Write-Host "接下来只需 3 步：" -ForegroundColor Cyan
-  Write-Host "  1. 打开右上角「开发者模式」开关"
-  Write-Host "  2. 点击左上角「加载已解压的扩展程序」，在路径栏按 Ctrl+V 回车选中文件夹"
+  Write-Host "  1. 打开右上角「开发者模式」开关（若移动过本文件夹，请先点「移除」旧的失效卡片）"
+  Write-Host "  2. 点击左上角「加载已解压的扩展程序」，在路径栏按 Ctrl+V 回车选中 adapter\extension（可选再加载 adapter\window-theme）"
   Write-Host "  3. 完全退出豆包后，直接双击桌面原版豆包图标打开即可看到完整日漫主题！"
-  Start-Process -FilePath $doubaoExe -ArgumentList @("--new-window", "doubao://extensions") -WorkingDirectory (Split-Path -Parent $doubaoExe)
+  Start-Process -FilePath $DoubaoExe -ArgumentList @("--new-window", "doubao://extensions") -WorkingDirectory (Split-Path -Parent $DoubaoExe)
 }
