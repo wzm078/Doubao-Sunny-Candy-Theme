@@ -17,7 +17,7 @@
 ## 1. 环境预检
 
 1. 确认操作系统为 **Windows**。
-2. 确认本机已安装 **豆包桌面端**（已验证基线：`v2.39.16` / Chromium `147.0.7727.149`）。常见路径：
+2. 确认本机已安装 **豆包桌面端**（已验证基线：`v2.39.20` / Chromium `147.0.7727.149`）。常见路径：
    - `C:\Apps\Doubao\app\Doubao.exe`
    - `%LOCALAPPDATA%\Doubao\app\Doubao.exe`
    - `%LOCALAPPDATA%\Doubao\Application\Doubao.exe`

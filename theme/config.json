@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "targetClient": {
     "product": "Doubao Desktop (Windows)",
-    "verifiedVersion": "2.39.16",
+    "verifiedVersion": "2.39.20",
     "chromiumVersion": "147.0.7727.149",
     "origins": [
       "chrome://doubao-chat/*",

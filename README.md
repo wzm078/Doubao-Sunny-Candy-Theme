@@ -3,7 +3,7 @@
 > 暖阳洒进室内、奶油粉白配围巾红——让你的 Windows 豆包桌面客户端化身元气又治愈的日漫软件！内置 8 套高清壁纸、真实 8 帧 WebP 状态小豆包动画、窗口顶栏联动着色、以及实时生效的自定义俏皮文案。
 
 ![Windows](https://img.shields.io/badge/Platform-Windows-D74B56?style=flat-square)
-![Doubao](https://img.shields.io/badge/Doubao_Desktop-v2.39.16_(Chromium_147)-FF8A8A?style=flat-square)
+![Doubao](https://img.shields.io/badge/Doubao_Desktop-v2.39.20_(Chromium_147)-FF8A8A?style=flat-square)
 ![MV3](https://img.shields.io/badge/Mechanism-Chromium_MV3_Extension-E8E3FF?style=flat-square&labelColor=3A2B2B)
 ![License](https://img.shields.io/badge/License-MIT-FBE9E9?style=flat-square&labelColor=3A2B2B)
 
@@ -60,7 +60,7 @@
 > 一次安装永久生效，完成后直接点击桌面原来的「豆包」图标即可自动启用日漫主题，无需专用启动器。
 
 ### 环境要求
-- Windows 10 / 11 + **豆包桌面端**（已验证基线：`v2.39.16` / Chromium `147.0.7727.149`）
+- Windows 10 / 11 + **豆包桌面端**（已验证基线：`v2.39.20` / Chromium `147.0.7727.149`）
 - 本机已安装 `Node.js`（用于无损备份并修改豆包 `Local State` 中的实验开关）
 
 ### 安装步骤（3 步，约 20 秒）

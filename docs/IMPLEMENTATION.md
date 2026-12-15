@@ -6,7 +6,7 @@
 | --- | --- |
 | 操作系统 | Windows (x64) |
 | 客户端安装路径 | `C:\Apps\Doubao\app\Doubao.exe`（启动器 `C:\Apps\Doubao\Doubao.exe`） |
-| 豆包客户端版本 | `2.39.16`（`lark_version: 8.10.0`，`channel: 1001`，`release`） |
+| 豆包客户端版本 | `2.39.20`（`lark_version: 8.11.0`，`channel: 1001`，`release`，2026-12-15 复测通过；初版基线 `2.39.16` / `lark_version: 8.10.0`） |
 | 底层内核 | Chromium `147.0.7727.149`（自定义桌面壳 `saman` / `samantha`） |
 | 核心页面 Origin | `chrome://doubao-chat/chat`（CDP 侧映射为 `doubao://doubao-chat/chat`）、`chrome://doubao-launcher/*`，并兼容网页端 `https://www.doubao.com/*` |
 | 本地前端资源包 | `C:\Apps\Doubao\app\local_webcontents\biz\biz.pak`（Chromium DataPack v5，内含 10,334 条 gzip 压缩前端资源；`app\manifest.json` 含官方签名校验） |
@@ -18,7 +18,7 @@
 
 | 方案 | 结论 | 原因 |
 | --- | --- | --- |
-| 1. 客户端官方自定义主题 / CSS 接口 | 不可用 | `2.39.16` 仅有内置纯色配色开关，无用户自定义 CSS/壁纸入口 |
+| 1. 客户端官方自定义主题 / CSS 接口 | 不可用 | `2.39.16` / `2.39.20` 仅有内置纯色配色开关，无用户自定义 CSS/壁纸入口 |
 | 2. **标准 Chromium MV3 扩展 + 窗口边框主题**（`--load-extension` + `--extensions-on-chrome-urls`） | **已采用并实测通过** | **零修改** `C:\Apps\Doubao` 安装目录、不触碰签名二进制与 `biz.pak`、不读写账号/Cookie/聊天数据；仅匹配 `chrome://doubao-chat/*`、`chrome://doubao-launcher/*` 与 `https://www.doubao.com/*`；随时可一键关闭或重启原版恢复 |
 | 3. 修改 `biz.pak` 或重写程序文件 | 拒绝 | 违反不修改正式安装与签名资源的边界，且每次客户端自动更新都会被覆盖 |
 | 4. 独立仿制网页替代客户端 | 拒绝 | `preview/index.html` 仅作为开发辅助预览，不得冒充实际客户端适配 |
@@ -30,7 +30,7 @@
 
 ## 3. 真实客户端 DOM 与 CSS Token 适配细节
 
-通过只读解析 `biz.pak` 并在隔离配置中实测 `chrome://doubao-chat/chat` 真实 DOM，主题同时覆盖了豆包 `2.39.16` 的三套官方 CSS 变量体系（**严格限定在浅色模式** `:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])`，保留原生深色模式正常可用）：
+通过只读解析 `biz.pak` 并在隔离配置中实测 `chrome://doubao-chat/chat` 真实 DOM，主题同时覆盖了豆包 `2.39.16` / `2.39.20` 的三套官方 CSS 变量体系（**严格限定在浅色模式** `:root[data-anime-theme="on"]:not([data-theme="dark"]):not([data-dbd-color-mode="dark"])`，保留原生深色模式正常可用）：
 
 1. **桌面壳变量 (`--dbx-*`)**：控制页面底色（`--dbx-bg-body-web`）、侧栏底色（`--dbx-bg-base-web`）、浮层卡片（`--dbx-bg-float`）、分割线（`--dbx-line-*`）与文字层级（`--dbx-text-*`）。
 2. **Samantha 组件库变量 (`--s-color-*`)**：控制所有按钮、悬停、按压、输入框、弹窗、工作台、项目卡片与设置页的统一主题色。

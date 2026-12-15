@@ -46,7 +46,7 @@ $manifestPath = Join-Path $appDir "manifest.json"
 if (Test-Path $manifestPath) {
   try {
     $appInfo = Get-Content $manifestPath -Raw | ConvertFrom-Json
-    Write-Host ("检测到豆包桌面端版本: {0} (已验证基线: 2.39.16)" -f $appInfo.version) -ForegroundColor Cyan
+    Write-Host ("检测到豆包桌面端版本: {0} (已验证基线: 2.39.20)" -f $appInfo.version) -ForegroundColor Cyan
   } catch {}
 }
 

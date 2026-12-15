@@ -1,7 +1,7 @@
 # 实测与验收报告（TEST_REPORT.md）
 
-- **测试日期**：2026-12-09
-- **被测客户端**：Windows 豆包桌面端 `v2.39.16`（Chromium `147.0.7727.149`，安装路径 `C:\Apps\Doubao\app\Doubao.exe`）
+- **测试日期**：2026-12-09（初版基线） / 2026-12-15（`v2.39.20` 复测）
+- **被测客户端**：Windows 豆包桌面端 `v2.39.20`（`lark_version: 8.11.0`，Chromium `147.0.7727.149`，安装路径 `C:\Apps\Doubao\app\Doubao.exe`；初版基线 `v2.39.16`）
 - **测试方式**：在隔离测试配置目录中加载本工作区构建的真实 MV3 扩展（`adapter/extension`）与窗口主题（`adapter/window-theme`），不触碰用户真实账号、Cookie、历史对话或任何联网付费任务。
 
 ---
@@ -49,3 +49,21 @@
 
 ### 诚实素材说明
 - 小瓷本次重绘的 7 张壁纸源尺寸为 `1672×941`，经 Lanczos 放大至 `2560×1440` / `1920×1080`（清晰的插画重绘版本，严格意义仍注记为重绘+插值放大）；状态立绘、图标、糖果装饰与两套 8 帧 WebP/GIF 动图均为高分辨率原生缩样。
+
+---
+
+## 4. Doubao v2.39.20 兼容性复测（2026-12-15）
+
+- **被测版本**：`v2.39.20`（`lark_version: 8.11.0`，`channel: 1001`，Chromium `147.0.7727.149`）
+- **测试方式**：使用全新隔离 `--user-data-dir` 配合 CDP（`1366×768`，系统 DPI 150%），预写入 `Local State` 的 `extensions-on-chrome-urls`（不传 `--extensions-on-chrome-urls` 命令行参数），同时加载 `adapter/extension` 与 `adapter/window-theme` 验证；不触碰用户真实账号或触发实际联网发送。
+
+| 复测项 | 结果 | 实测现象 |
+| --- | --- | --- |
+| `Local State` 启用 `extensions-on-chrome-urls`（零 CLI 参数） | **通过** | `chrome://doubao-chat/chat` 成功自动注入 `tokens.css`、`doubao-anime.css` 与 `theme-engine.js`，`body` 底色生效为 `rgb(255, 245, 243)`，扩展侧零控制台/日志报错 |
+| 首页主视觉、顶部透明融合与「为你推荐」可见性 | **通过** | `h-header-height` 顶栏透明（`rgba(0, 0, 0, 0)`），`welcome` 副标题保持 `position: absolute` 脱离文档流，4 条「为你推荐」胶囊（`office-sug-preview-direct`）完整可见、无遮挡或裁切 |
+| 「对话 / 工作」切换与 3D 头像隐藏 | **通过** | 点击切换至「工作」后围巾红高亮滑块准确跟随，标题切换为「豆包工作，让 AI 帮你干活」，官方 3D 头像（`doubaowork_logo`）保持隐藏 |
+| 设置抽屉、外层窗口顶栏绑定与壁纸实时切换 | **通过** | 右上角「暖阳糖果」按钮与原生顶栏按钮无重叠；展开抽屉显示「✓ 已绑定外层窗口顶栏主题（随主开关自动切换）」，切换 `sunset` 晚霞壁纸即时生效 |
+| 本地输入聚焦与发送按钮激活 | **通过** | 向 `[data-testid="chat_input"]` 的 ProseMirror 编辑器输入本地测试文本后，聚焦粉红光环与围巾红发送按钮正常激活（未发送联网请求） |
+| 一键恢复原版外观 | **通过** | 点击「恢复默认主题」后 `data-anime-theme` 切为 `"off"`，`body` 立即恢复原版白底 `rgb(255, 255, 255)` |
+
+- **未在 `v2.39.20` 登录态复测的项目**（同第 2 节边界说明）：已登录长对话流 Markdown/表格渲染、真实联网思考/生成状态切换、物理窗口拖拽与多屏动态 DPI 切换。另本次在访客会话异常回退场景中实际观察到了 `[data-testid="message_box_failed_icon"]` 触发的「出错了?! / 坏了，脑袋短路了。」状态角标正常弹出且不遮挡原始提示。
